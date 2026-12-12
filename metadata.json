@@ -1,0 +1,6 @@
+{
+  "name": "WebNova Quote Generator",
+  "description": "A dark editorial quote generator with persistent SQLite history, built by WebNova Technologies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

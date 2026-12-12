@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+quotes.db
+quotes.db-wal
+quotes.db-shm
+.env
+.DS_Store

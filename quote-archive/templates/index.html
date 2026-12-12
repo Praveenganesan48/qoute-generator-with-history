@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Quote Archive — Words That Inspire. Ideas That Last.</title>
+    <meta
+      name="description"
+      content="Discover inspiring quotes and revisit previously collected quotes in The Quote Archive."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="botanical-canvas" aria-hidden="true">
+      <img
+        src="{{ url_for('static', filename='assets/botanical_floral_backdrop.jpg') }}"
+        alt=""
+        class="botanical-bg-img"
+      />
+      <div class="botanical-scrim"></div>
+    </div>
+
+    <div id="welcome-screen" class="welcome-shell" hidden>
+      <header class="welcome-header container">
+        <p class="welcome-brand">THE QUOTE ARCHIVE</p>
+      </header>
+
+      <main class="welcome-main">
+        <section class="login-panel" aria-labelledby="welcome-heading">
+          <p class="login-kicker">THE QUOTE ARCHIVE</p>
+          <h1 id="welcome-heading" class="login-heading">A little space for meaningful words.</h1>
+          <p class="login-subtitle">
+            Discover quotes, collect thoughts, and keep the words that stay with you.
+          </p>
+
+          <div id="login-notice" class="login-notice" role="alert" hidden></div>
+
+          <form id="email-login-form" class="login-form" novalidate>
+            <div class="login-row-2">
+              <div class="field-group">
+                <label for="first-name" class="field-label">First Name</label>
+                <input
+                  id="first-name"
+                  name="firstName"
+                  type="text"
+                  class="field-input"
+                  placeholder="Clara"
+                  autocomplete="given-name"
+                />
+                <p id="first-name-error" class="field-error" hidden></p>
+              </div>
+              <div class="field-group">
+                <label for="last-name" class="field-label">Last Name</label>
+                <input
+                  id="last-name"
+                  name="lastName"
+                  type="text"
+                  class="field-input"
+                  placeholder="Vance"
+                  autocomplete="family-name"
+                />
+                <p id="last-name-error" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="email-address" class="field-label">Email Address</label>
+              <input
+                id="email-address"
+                name="email"
+                type="email"
+                class="field-input"
+                placeholder="clara@example.com"
+                autocomplete="email"
+              />
+              <p id="email-error" class="field-error" hidden></p>
+            </div>
+
+            <button type="submit" id="email-submit-btn" class="btn-cobalt">
+              Continue with Email
+            </button>
+          </form>
+
+          <div class="login-divider" aria-hidden="true">
+            <span></span>
+            <span class="divider-label">OR</span>
+            <span></span>
+          </div>
+
+          <div class="login-alt-actions">
+            <button type="button" id="google-login-btn" class="btn-ivory-outline">
+              <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3a7.17 7.17 0 0 1-10.68-3.77H1.39v3.09A12 12 0 0 0 12 24Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.39 14.32A7.21 7.21 0 0 1 5 12c0-.81.14-1.59.39-2.32V6.59H1.39a12 12 0 0 0 0 10.82l4-3.09Z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.39 6.59l4 3.09A7.17 7.17 0 0 1 12 4.75Z"
+                />
+              </svg>
+              Continue with Google
+            </button>
+            <div class="guest-row">
+              <button type="button" id="guest-login-btn" class="btn-guest">
+                Enter as Guest
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="welcome-footer container">
+        <span>THE QUOTE ARCHIVE</span>
+        <span class="mono-meta">Words That Inspire. Ideas That Last.</span>
+      </footer>
+    </div>
+
+    <div id="archive-app" class="page-shell" hidden>
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#home" class="brand-mark">
+            THE QUOTE <span class="brand-sub">ARCHIVE</span>
+          </a>
+
+          <nav class="main-nav" aria-label="Primary navigation">
+            <a href="#home" class="nav-link">HOME</a>
+            <a href="#generator" class="nav-link">QUOTE GENERATOR</a>
+            <a href="#history" class="nav-link">QUOTE HISTORY</a>
+          </nav>
+
+          <div class="header-actions">
+            <span id="session-reader-label" class="reader-label"></span>
+            <button type="button" id="sign-out-btn" class="sign-out-link">
+              Sign Out
+            </button>
+            <button type="button" id="header-generate-btn" class="btn-lime btn-sm">
+              Generate Quote
+            </button>
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              class="mobile-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+        <div id="mobile-nav" class="mobile-nav" hidden>
+          <a href="#home" class="mobile-link">HOME</a>
+          <a href="#generator" class="mobile-link">QUOTE GENERATOR</a>
+          <a href="#history" class="mobile-link">QUOTE HISTORY</a>
+          <button type="button" id="mobile-sign-out-btn" class="mobile-sign-out">
+            Sign Out
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section id="home" class="container hero-section">
+          <p class="mono-kicker">Quote Generator · Editorial Archive</p>
+          <h1 class="hero-title">
+            WORDS THAT INSPIRE. <span class="text-lavender">IDEAS THAT LAST.</span>
+          </h1>
+          <p class="hero-description">
+            Discover singular perspectives from writers, philosophers, and thinkers,
+            automatically preserved in a persistent personal archive so every memorable
+            thought remains within reach.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" id="hero-generate-btn" class="btn-lime">
+              GENERATE A QUOTE
+            </button>
+            <a href="#history" class="text-link">Browse Saved History</a>
+          </div>
+        </section>
+
+        <section id="generator" class="container section-block" aria-labelledby="generator-heading">
+          <div class="quote-stage">
+            <div class="stage-meta-bar">
+              <h2 id="generator-heading" class="section-eyebrow">01. Quote Generator</h2>
+              <p id="quote-meta" class="mono-meta"></p>
+            </div>
+
+            <div id="quote-error" class="alert-box" role="alert" hidden>
+              <strong>Notice:</strong>
+              <span id="quote-error-text"></span>
+            </div>
+
+            <div class="quote-body">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote id="quote-text" class="quote-display">
+                Loading quote archive...
+              </blockquote>
+              <p id="quote-author" class="quote-author"></p>
+              <p id="duplicate-note" class="mono-meta duplicate-note" hidden>
+                Already saved in history · Duplicate skipped
+              </p>
+            </div>
+
+            <div class="stage-controls">
+              <button type="button" id="generate-btn" class="btn-lime">
+                Generate New Quote
+              </button>
+              <button type="button" id="copy-btn" class="btn-outline" hidden>
+                Copy Quote
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="history" class="container section-block" aria-labelledby="history-heading">
+          <div class="history-header">
+            <div>
+              <p class="mono-kicker">Persistent Archive</p>
+              <h2 id="history-heading" class="section-title">02. Quote History</h2>
+            </div>
+            <p id="history-count" class="mono-meta">Latest 0 of 10 max · Newest first</p>
+          </div>
+
+          <div id="history-error" class="alert-box" role="alert" hidden></div>
+          <ol id="history-list" class="history-list"></ol>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-top">
+            <div>
+              <p class="brand-mark">
+                THE QUOTE <span class="brand-sub">ARCHIVE</span>
+              </p>
+              <p class="footer-sub">Editorial Quote Generator &amp; Persistent History</p>
+            </div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+              <a href="#home">Home</a>
+              <a href="#generator">Quote Generator</a>
+              <a href="#history">Quote History</a>
+            </nav>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2026 The Quote Archive. All rights reserved.</p>
+            <p class="mono-meta">Words That Inspire. Ideas That Last.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
